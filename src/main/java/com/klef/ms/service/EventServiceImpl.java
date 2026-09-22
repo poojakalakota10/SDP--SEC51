@@ -1,0 +1,108 @@
+package com.klef.ms.service;
+
+import java.util.List;
+import java.util.stream.Collectors;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.klef.ms.dto.EventRequest;
+import com.klef.ms.dto.EventResponse;
+import com.klef.ms.entity.Event;
+import com.klef.ms.exception.ResourceNotFoundException;
+import com.klef.ms.repository.EventRepository;
+
+@Service
+public class EventServiceImpl implements EventService
+{
+    @Autowired
+    private EventRepository repository;
+
+    @Override
+    public EventResponse saveEvent(EventRequest request)
+    {
+        Event event = Event.builder()
+                .name(request.getName())
+                .category(request.getCategory())
+                .description(request.getDescription())
+                .venue(request.getVenue())
+                .eventDate(request.getEventDate())
+                .eventTime(request.getEventTime())
+                .totalSeats(request.getTotalSeats())
+                .availableSeats(request.getTotalSeats())
+                .build();
+
+        Event savedEvent = repository.save(event);
+
+        return mapToResponse(savedEvent);
+    }
+
+    @Override
+    public List<EventResponse> getAllEvents()
+    {
+        return repository.findAll()
+                .stream()
+                .map(this::mapToResponse)
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    public EventResponse getEventById(Long id)
+    {
+        Event event = repository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Event not found with id : " + id));
+
+        return mapToResponse(event);
+    }
+
+    @Override
+    public EventResponse updateEvent(Long id, EventRequest request)
+    {
+        Event event = repository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Event not found with id : " + id));
+
+        int seatsAlreadySold = event.getTotalSeats() - event.getAvailableSeats();
+        if (request.getTotalSeats() < seatsAlreadySold)
+        {
+            throw new IllegalArgumentException(
+                    "Total seats cannot be less than seats already sold: " + seatsAlreadySold);
+        }
+
+        event.setName(request.getName());
+        event.setCategory(request.getCategory());
+        event.setDescription(request.getDescription());
+        event.setVenue(request.getVenue());
+        event.setEventDate(request.getEventDate());
+        event.setEventTime(request.getEventTime());
+        event.setTotalSeats(request.getTotalSeats());
+        event.setAvailableSeats(request.getTotalSeats() - seatsAlreadySold);
+
+        Event updatedEvent = repository.save(event);
+
+        return mapToResponse(updatedEvent);
+    }
+
+    @Override
+    public void deleteEvent(Long id)
+    {
+        Event event = repository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Event not found with id : " + id));
+
+        repository.delete(event);
+    }
+
+    private EventResponse mapToResponse(Event event)
+    {
+        return EventResponse.builder()
+                .id(event.getId())
+                .name(event.getName())
+                .category(event.getCategory())
+                .description(event.getDescription())
+                .venue(event.getVenue())
+                .eventDate(event.getEventDate())
+                .eventTime(event.getEventTime())
+                .totalSeats(event.getTotalSeats())
+                .availableSeats(event.getAvailableSeats())
+                .build();
+    }
+}
