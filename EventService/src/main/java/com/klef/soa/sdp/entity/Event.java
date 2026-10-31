@@ -49,4 +49,7 @@ public class Event
 
     @Column(nullable = false)
     private Integer availableSeats;
+
+    @Column(nullable = false)
+    private Double price;
 }

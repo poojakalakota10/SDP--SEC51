@@ -25,60 +25,51 @@ import jakarta.validation.Valid;
 @RestController
 @Validated
 @RequestMapping("/booking")
-public class BookingController
-{
+public class BookingController {
+
     @Autowired
     private BookingService service;
 
     @GetMapping("/")
-    public String home()
-    {
+    public String home() {
         return "StageFront Booking Service Project";
     }
 
     @PostMapping("/add")
-    public ResponseEntity<BookingResponse> saveBooking(@Valid @RequestBody BookingRequest request)
-    {
-        return new ResponseEntity<>(service.saveBooking(request), HttpStatus.CREATED);
+    public ResponseEntity<BookingResponse> saveBooking(
+            @Valid @RequestBody BookingRequest request) {
+        return new ResponseEntity<>(
+                service.saveBooking(request), HttpStatus.CREATED);
     }
 
     @GetMapping("/displayall")
-    public ResponseEntity<List<BookingResponse>> getAllBookings()
-    {
+    public ResponseEntity<List<BookingResponse>> getAllBookings() {
         return ResponseEntity.ok(service.getAllBookings());
     }
 
     @GetMapping("/display/{id}")
-    public ResponseEntity<BookingResponse> getBookingById(@PathVariable Long id)
-    {
+    public ResponseEntity<BookingResponse> getBookingById(
+            @PathVariable Long id) {
         return ResponseEntity.ok(service.getBookingById(id));
     }
 
     @PutMapping("/update/{id}")
     public ResponseEntity<BookingResponse> updateBooking(
             @PathVariable Long id,
-            @Valid @RequestBody BookingRequest request)
-    {
+            @Valid @RequestBody BookingRequest request) {
         return ResponseEntity.ok(service.updateBooking(id, request));
     }
 
     @DeleteMapping("/delete/{id}")
-    public ResponseEntity<String> deleteBooking(@PathVariable Long id)
-    {
+    public ResponseEntity<String> deleteBooking(
+            @PathVariable Long id) {
         service.deleteBooking(id);
         return ResponseEntity.ok("Booking deleted successfully.");
     }
 
     @GetMapping("/displaybyuser")
     public ResponseEntity<List<BookingResponse>> displayBookingsByUserId(
-            @RequestParam Long userId)
-    {
+            @RequestParam Long userId) {
         return ResponseEntity.ok(service.getBookingsByUserId(userId));
-    }
-
-    @PutMapping("/cancel/{id}")
-    public ResponseEntity<BookingResponse> cancelBooking(@PathVariable Long id)
-    {
-        return ResponseEntity.ok(service.cancelBooking(id));
     }
 }

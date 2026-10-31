@@ -10,6 +10,6 @@ public class EventServiceApplication {
 
     public static void main(String[] args) {
         SpringApplication.run(EventServiceApplication.class, args);
-        System.out.println("Pooja, Event Service is Running...!!!");
+        System.out.println("Event Service is Running...!!!");
     }
 }

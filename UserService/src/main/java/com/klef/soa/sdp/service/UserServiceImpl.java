@@ -165,7 +165,7 @@ public class UserServiceImpl implements UserService
   @Override
   public List<BookingResponse> displayBookingsbyUserId(Long userid) {
 	// TODO Auto-generated method stub
-	  return bookingClient.displaybookingsbyuserid(userid);
+	  return bookingClient.displayBookingsByUserId(userid);
 	  }
 
   @Override

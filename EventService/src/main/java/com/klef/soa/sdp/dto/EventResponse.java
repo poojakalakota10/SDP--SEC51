@@ -19,4 +19,5 @@ public class EventResponse
     private LocalTime eventTime;
     private Integer totalSeats;
     private Integer availableSeats;
+    private Double price;
 }

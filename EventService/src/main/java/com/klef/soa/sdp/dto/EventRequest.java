@@ -34,4 +34,8 @@ public class EventRequest
     @NotNull(message = "Total seats are required")
     @Positive(message = "Total seats must be positive")
     private Integer totalSeats;
+
+    @NotNull(message = "Price is required")
+    @Positive(message = "Price must be greater than zero")
+    private Double price;
 }

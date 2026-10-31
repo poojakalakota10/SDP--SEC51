@@ -13,6 +13,7 @@ public class BookingRequest
     @NotNull(message = "Event ID is required")
     private Long eventId;
 
-    @Positive(message = "Number of seats must be positive")
+    @NotNull(message = "Seat count is required")
+    @Positive(message = "Seat count must be positive")
     private Integer seatCount;
 }

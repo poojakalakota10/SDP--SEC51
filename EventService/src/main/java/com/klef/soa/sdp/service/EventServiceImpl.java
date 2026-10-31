@@ -30,6 +30,7 @@ public class EventServiceImpl implements EventService
                 .eventTime(request.getEventTime())
                 .totalSeats(request.getTotalSeats())
                 .availableSeats(request.getTotalSeats())
+                .price(request.getPrice())
                 .build();
 
         Event savedEvent = repository.save(event);
@@ -62,6 +63,7 @@ public class EventServiceImpl implements EventService
                 .orElseThrow(() -> new ResourceNotFoundException("Event not found with id : " + id));
 
         int seatsAlreadySold = event.getTotalSeats() - event.getAvailableSeats();
+
         if (request.getTotalSeats() < seatsAlreadySold)
         {
             throw new IllegalArgumentException(
@@ -76,6 +78,7 @@ public class EventServiceImpl implements EventService
         event.setEventTime(request.getEventTime());
         event.setTotalSeats(request.getTotalSeats());
         event.setAvailableSeats(request.getTotalSeats() - seatsAlreadySold);
+        event.setPrice(request.getPrice());
 
         Event updatedEvent = repository.save(event);
 
@@ -103,6 +106,7 @@ public class EventServiceImpl implements EventService
                 .eventTime(event.getEventTime())
                 .totalSeats(event.getTotalSeats())
                 .availableSeats(event.getAvailableSeats())
+                .price(event.getPrice())
                 .build();
     }
 }
