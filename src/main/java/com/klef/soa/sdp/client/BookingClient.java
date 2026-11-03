@@ -8,10 +8,10 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import com.klef.soa.sdp.dto.BookingResponse;
 
-@FeignClient(name="BookingService")
+@FeignClient(name = "BookingService")
 public interface BookingClient
 {
-	@GetMapping("/booking/displaybyuser")
-	List<BookingResponse> displaybookingsbyuserid(@RequestParam Long userid);
-	
+    @GetMapping("/booking/displaybyuser")
+    List<BookingResponse> displayBookingsByUserId(
+            @RequestParam("userId") Long userId);
 }

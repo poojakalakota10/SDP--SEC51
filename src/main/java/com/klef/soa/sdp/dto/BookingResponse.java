@@ -14,6 +14,6 @@ public class BookingResponse
     private Long id;
     private Long userId;
     private Long eventId;
-    private Integer quantity;
+    private Integer seatCount;
     private Double totalAmount;
 }

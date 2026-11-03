@@ -1,8 +1,11 @@
 package com.klef.soa.sdp.dto;
 
-import lombok.*;
+import com.fasterxml.jackson.annotation.JsonInclude;
 
-@Data
+import lombok.Builder;
+import lombok.Data;
+
+@Data //for setter and getter methods
 @Builder
 public class UserResponse 
 {
@@ -11,5 +14,6 @@ public class UserResponse
     private String email;
     private String contact;
     private String role;
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     private String token;
 }
