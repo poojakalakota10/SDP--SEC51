@@ -16,11 +16,15 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.klef.soa.sdp.dto.EventDateResponse;
 import com.klef.soa.sdp.dto.EventRequest;
 import com.klef.soa.sdp.dto.EventResponse;
 import com.klef.soa.sdp.service.EventService;
 
 import jakarta.validation.Valid;
+import java.time.LocalDate;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.format.annotation.DateTimeFormat;
 
 @RestController
 @Validated
@@ -77,5 +81,23 @@ public class EventController
     {
         service.deleteEvent(id);
         return ResponseEntity.ok("Event deleted successfully.");
+    }
+    
+    @GetMapping("/search{date}")
+    public ResponseEntity<?> getEventsByDate(
+            @RequestParam
+            @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+            LocalDate date)
+    {
+        List<EventDateResponse> events = service.getEventsByDate(date);
+
+        if (events.isEmpty())
+        {
+            return ResponseEntity.ok(
+                "No event slots are available on " + date
+            );
+        }
+
+        return ResponseEntity.ok(events);
     }
 }

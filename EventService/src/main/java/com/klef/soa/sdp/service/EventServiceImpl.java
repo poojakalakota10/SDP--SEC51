@@ -1,11 +1,13 @@
 package com.klef.soa.sdp.service;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.klef.soa.sdp.dto.EventDateResponse;
 import com.klef.soa.sdp.dto.EventRequest;
 import com.klef.soa.sdp.dto.EventResponse;
 import com.klef.soa.sdp.entity.Event;
@@ -108,5 +110,18 @@ public class EventServiceImpl implements EventService
                 .availableSeats(event.getAvailableSeats())
                 .price(event.getPrice())
                 .build();
+    }
+    
+    @Override
+    public List<EventDateResponse> getEventsByDate(LocalDate date)
+    {
+        List<Event> events = repository.findByEventDate(date);
+
+        return events.stream()
+                .map(event -> new EventDateResponse(
+                        event.getName(),
+                        event.getEventTime()
+                ))
+                .toList();
     }
 }
