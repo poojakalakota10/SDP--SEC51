@@ -1,9 +1,25 @@
+<<<<<<< HEAD
+=======
+
+# Eclipse / STS
+.metadata/
+**/.settings/
+**/.classpath
+**/.project
+**/.factorypath
+.apt_generated
+.springBeans
+.sts4-cache
+
+# Maven
+>>>>>>> 538118a2cd3f8a7feb875275a26e05cd99652565
 HELP.md
 target/
 .mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
 !**/src/test/**/target/
 
+<<<<<<< HEAD
 ### STS ###
 .apt_generated
 .classpath
@@ -14,12 +30,19 @@ target/
 .sts4-cache
 
 ### IntelliJ IDEA ###
+=======
+# IntelliJ IDEA
+>>>>>>> 538118a2cd3f8a7feb875275a26e05cd99652565
 .idea
 *.iws
 *.iml
 *.ipr
 
+<<<<<<< HEAD
 ### NetBeans ###
+=======
+# NetBeans
+>>>>>>> 538118a2cd3f8a7feb875275a26e05cd99652565
 /nbproject/private/
 /nbbuild/
 /dist/
@@ -29,5 +52,9 @@ build/
 !**/src/main/**/build/
 !**/src/test/**/build/
 
+<<<<<<< HEAD
 ### VS Code ###
+=======
+# VS Code
+>>>>>>> 538118a2cd3f8a7feb875275a26e05cd99652565
 .vscode/
